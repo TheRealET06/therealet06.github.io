@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethan Olvera XR portfolio</title>
+<meta name="claude:search" content="A personal XR design portfolio web page for a VR developer, showcasing three Unity VR games: a train murder-mystery escape room, a space tower defense game, and a multiplayer elemental fighting game. Each project has screenshots, the team concept, individual contributions, skills and links to itch.io, GitHub and trailers. Dark teal page with elemental orb artwork and orange accents, in the style of a game studio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#0a2328;--bg2:#0f3037;--card:#123a42;--ink:#eef3ee;--mute:#a9c2c0;--acc:#ff6a3d;--line:#24525a;--fire:#ff6a3d;--water:#3fb6ff;--earth:#8fd16a;--air:#e8e6ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.05;margin:0;font-weight:700}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;transition:.2s}
+.btn:hover,.btn:focus-visible{border-color:var(--acc);color:var(--acc)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#1a0b05}
+.btn.primary:hover,.btn.primary:focus-visible{background:#ff8a63;color:#1a0b05}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+mark.todo{background:#ffe36e;color:#2a2000;padding:0 4px;border-radius:3px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+nav .logo{font-family:"Chakra Petch";font-weight:700;font-size:20px;text-decoration:none}
+nav .logo span{color:var(--acc)}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}
+nav ul a:hover{color:var(--ink)}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Ethan Olvera<span>.</span></a>
+  <ul>
+    <li><a href="#mp1">Train Escape</a></li>
+    <li><a href="#mp2">Space Defense</a></li>
+    <li><a href="#op">Masters of the Elements</a></li>
+    <li><a href="#skills">Skills</a></li>
+  </ul>
+</div></nav>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 80% 40%,#14505a 0%,var(--bg) 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(86vh,720px);padding-top:48px;padding-bottom:48px}
+.hero h1{font-size:clamp(40px,6.4vw,76px);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:34em;margin:22px 0 28px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .facts{display:flex;gap:clamp(20px,4vw,44px);margin-top:40px;flex-wrap:wrap}
+.hero .facts b{display:block;font-family:"Chakra Petch";font-size:34px;line-height:1;color:var(--ink)}
+.hero .facts span{font-size:14px;color:var(--mute)}
+.orbs{width:100%;height:auto;max-height:620px}
+.orbs .o{transform-box:fill-box;transform-origin:center;animation:float 6s ease-in-out infinite}
+.orbs .o:nth-of-type(2){animation-delay:-1.5s}.orbs .o:nth-of-type(3){animation-delay:-3s}.orbs .o:nth-of-type(4){animation-delay:-4.5s}
+@keyframes float{50%{transform:translateY(-14px)}}
+.ring{animation:spin 40s linear infinite;transform-origin:300px 300px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.orbs{max-height:360px;order:-1}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>I build VR worlds people can <em>play together.</em></h1>
+    <p class="lead">XR developer focused on multiplayer networking, gameplay systems and hand-driven interaction in Unity. This portfolio collects the three VR games I helped ship this semester, what each team made, and the systems I built.</p>
+    <div class="ctas">
+      <a class="btn primary" href="#mp1">See the projects</a>
+      <a class="btn" href="https://rmagine.itch.io/masters-of-the-elements">Play my latest game</a>
+    </div>
+    <div class="facts">
+      <div><b>3</b><span>shipped VR games</span></div>
+      <div><b>Unity</b><span>Meta Quest · Android</span></div>
+      <div><b>PvP</b><span>networked with Photon</span></div>
+    </div>
+  </div>
+  <svg class="orbs" viewBox="0 0 600 600" role="img" aria-label="Four glowing elemental orbs — fire, water, earth and air — orbiting a ring">
+    <defs>
+      <radialGradient id="gf"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#ffb347"/><stop offset=".75" stop-color="#ff5a2a"/><stop offset="1" stop-color="#ff5a2a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gw"><stop offset="0" stop-color="#e6f8ff"/><stop offset=".4" stop-color="#6fd0ff"/><stop offset=".8" stop-color="#1f7fd6"/><stop offset="1" stop-color="#1f7fd6" stop-opacity="0"/></radialGradient>
+      <radialGradient id="ge"><stop offset="0" stop-color="#f2ffd8"/><stop offset=".4" stop-color="#a6dd6f"/><stop offset=".8" stop-color="#4c8a2f"/><stop offset="1" stop-color="#4c8a2f" stop-opacity="0"/></radialGradient>
+      <radialGradient id="ga"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#e6e4ff"/><stop offset=".85" stop-color="#9c98d8"/><stop offset="1" stop-color="#9c98d8" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gc"><stop offset="0" stop-color="#2a7480" stop-opacity=".55"/><stop offset="1" stop-color="#2a7480" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle cx="300" cy="300" r="270" fill="url(#gc)"/>
+    <g class="ring" fill="none" stroke="#3a7780" stroke-width="1.5">
+      <circle cx="300" cy="300" r="200" stroke-dasharray="4 10"/>
+      <circle cx="300" cy="300" r="140" stroke-opacity=".6"/>
+      <path d="M300 60v40M300 500v40M60 300h40M500 300h40" stroke="#ff6a3d" stroke-width="2"/>
+    </g>
+    <g class="o"><circle cx="300" cy="118" r="78" fill="url(#gf)"/><circle cx="300" cy="118" r="26" fill="#fff7dc" opacity=".9"/></g>
+    <g class="o"><circle cx="482" cy="300" r="70" fill="url(#gw)"/><circle cx="482" cy="300" r="22" fill="#f2fbff" opacity=".9"/></g>
+    <g class="o"><circle cx="300" cy="482" r="74" fill="url(#ge)"/><circle cx="300" cy="482" r="24" fill="#fbffef" opacity=".9"/></g>
+    <g class="o"><circle cx="118" cy="300" r="66" fill="url(#ga)"/><circle cx="118" cy="300" r="22" fill="#fff" opacity=".95"/></g>
+    <g fill="#eef3ee" font-family="Chakra Petch, sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+      <text x="300" y="222">FIRE</text><text x="392" y="305">WATER</text><text x="300" y="392">EARTH</text><text x="208" y="305">AIR</text>
+    </g>
+  </svg>
+</div></header>
+
+<style>
+.proj{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--line)}
+.proj:nth-of-type(even){background:var(--bg2)}
+.phead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.tagline{color:var(--acc);font-weight:600;font-size:15px;margin:0 0 10px}
+.phead h2{font-size:clamp(34px,5vw,52px)}
+.phead .meta{color:var(--mute);font-size:15px;margin-top:10px}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-color:var(--line) transparent}
+.gal figure{flex:0 0 min(88%,680px);margin:0;scroll-snap-align:start;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#17454e,#0d2a30);border:1px solid var(--line);position:relative;aspect-ratio:16/9}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;font-size:14px;background:linear-gradient(transparent,rgba(5,20,24,.88))}
+.gal figure.ph{display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;padding:20px}
+.gnav{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.gnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+.gnav button:hover{border-color:var(--acc);color:var(--acc)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3vw,40px);margin-top:32px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px)}
+.box h3{font-size:22px;margin-bottom:12px}
+.box p{margin:0 0 12px;color:#d6e2df}
+.box ul{margin:0 0 4px;padding-left:20px}
+.box li{margin-bottom:8px;color:#d6e2df}
+.box li b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{font-size:13.5px;padding:5px 12px;border-radius:999px;background:#0b2a30;border:1px solid var(--line);color:var(--ink)}
+.chips.skill span{background:color-mix(in srgb,var(--acc) 16%,transparent);border-color:color-mix(in srgb,var(--acc) 55%,transparent)}
+.team{font-size:14px;color:var(--mute);margin-top:14px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<!-- ============ MP1 ============ -->
+<section class="proj" id="mp1"><div class="wrap">
+  <div class="phead">
+    <div>
+      <p class="tagline">MP1 · VR escape room</p>
+      <h2>Train Escape</h2>
+      <p class="meta">Murder mystery · Hidden object · Escape room · Meta Quest (Android)</p>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="https://killmanjaro.itch.io/train-escape">Play on itch.io</a>
+      <a class="btn" href="https://github.com/killmanjaro/MP1b-Escape-Room">GitHub</a>
+      <a class="btn" href="https://www.youtube.com/watch?v=dROrhu5N4P0">Trailer</a>
+    </div>
+  </div>
+  <div class="gal" id="g1">
+    <figure><img src="https://img.itch.zone/aW1nLzMwMjUzNDMyLnBuZw==/original/1WpdLO.png" alt="Train Escape key art" loading="lazy" onerror="this.remove()"><figcaption>The 19th-century train, three connected cars deep</figcaption></figure>
+    <figure class="ph"><!-- Replace with: <img src="your-screenshot.png" alt="..."> -->Screenshot of my train car and its puzzle goes here</figure>
+    <figure class="ph">Screenshot of my clue / lock interaction goes here</figure>
+  </div>
+  <div class="gnav"><button data-g="g1" data-d="-1" aria-label="Previous screenshot">←</button><button data-g="g1" data-d="1" aria-label="Next screenshot">→</button></div>
+  <div class="cols">
+    <div class="box">
+      <h3>What we made</h3>
+      <p>A detective escape room on a moving 19th-century train. A passenger has been murdered, and with your "mean look" you're the obvious suspect — so you have to solve the case before the police board.</p>
+      <p>Each of the three cars is a self-contained puzzle room. Players search luggage, compartments and passengers' belongings for clues to the culprit and motive, and only unlock the next car by solving the current one, working toward the engine room at the front.</p>
+      <p class="team">Team of three · each member built one train car, then we integrated them into a single continuous build.</p>
+    </div>
+    <div class="box">
+      <h3>What I built</h3>
+      <ul>
+        <li><b>The <mark class="todo">front passenger</mark> car</b> — layout, set dressing and the period look so it reads as the same train as my teammates' cars.</li>
+        <li><b>Clue and lock puzzle chain</b> — grabbable evidence and interactable compartments that gate progress until the right clue is found.</li>
+        <li><b>Car-to-car progression</b> — the door unlock that hands the player off to the next teammate's car in the integrated build.</li>
+        <li><b>Integration</b> — merging three separately built scenes into one Android build for the Quest.</li>
+      </ul>
+      <div class="chips skill"><span>Level design</span><span>Puzzle systems</span><span>XR grab interactions</span><span>Scene integration</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ MP2 ============ -->
+<section class="proj" id="mp2"><div class="wrap">
+  <div class="phead">
+    <div>
+      <p class="tagline">MP2 · VR tower defense</p>
+      <h2>Space Defense</h2>
+      <p class="meta">Tower defense · Resource management · Sci-fi · Meta Quest (Android)</p>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="https://rmagine.itch.io/space-defense">Play on itch.io</a>
+      <a class="btn" href="#"><mark class="todo">GitHub link</mark></a>
+      <a class="btn" href="#"><mark class="todo">Trailer link</mark></a>
+    </div>
+  </div>
+  <div class="gal" id="g2">
+    <figure><img src="https://img.itch.zone/aW1nLzMwOTE3NDM1LnBuZw==/original/KPicHi.png" alt="Space Defense key art" loading="lazy" onerror="this.remove()"><figcaption>When space attacks, the player builds the defense by hand</figcaption></figure>
+    <figure class="ph">Screenshot of tower placement on the grid goes here</figure>
+    <figure class="ph">Screenshot of towers firing at a wave goes here</figure>
+    <figure class="ph">Screenshot of harvesting / shattering resources goes here</figure>
+  </div>
+  <div class="gnav"><button data-g="g2" data-d="-1" aria-label="Previous screenshot">←</button><button data-g="g2" data-d="1" aria-label="Next screenshot">→</button></div>
+  <div class="cols">
+    <div class="box">
+      <h3>What we made</h3>
+      <p>A room-scale VR tower defense game set in space. Alien waves march on your world; between waves you physically harvest resources with hand tools, then spend them placing towers around the battlefield.</p>
+      <p>The design centered on hands-on affordances — harvesting, caretaking and shattering — so economy and building are things you do with your body, not menus. Player-triggered waves, boss waves and an adaptive soundtrack tie the loop together.</p>
+      <p class="team">Team of four · each member owned a set of systems that fed one integrated build.</p>
+    </div>
+    <div class="box">
+      <h3>What I built</h3>
+      <ul>
+        <li><b>Tower placement</b> — controller-ray aiming onto a 3D occupancy grid, snapping towers to cells and blocking placement on taken cells.</li>
+        <li><b>Tower combat</b> — range detection, fire rate and projectile spawning, with enemies taking damage on hit.</li>
+        <li><b>Resource affordances</b> — harvesting, caretaking and shatter interactions driven by grabbed-tool collisions, where shattered objects break into harvestable pieces that feed the player's resources.</li>
+        <li><b>Wave audio</b> — Inspector-configurable per-wave, interlude and boss music plus win/lose cues, hooked into the wave director.</li>
+      </ul>
+      <div class="chips skill"><span>Systems design</span><span>Simulation</span><span>Physics interactions</span><span>Audio design</span><span>Ergonomics</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ OP ============ -->
+<section class="proj" id="op"><div class="wrap">
+  <div class="phead">
+    <div>
+      <p class="tagline">Open project · multiplayer VR fighter</p>
+      <h2>Masters of the Elements</h2>
+      <p class="meta">1v1 PvP · Fighting · Action · Elemental · Meta Quest (Android)</p>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="https://rmagine.itch.io/masters-of-the-elements">Play on itch.io</a>
+      <a class="btn" href="https://github.com/DarylOkeke/Elemental-VR-Fighter">GitHub</a>
+      <a class="btn" href="https://www.youtube.com/watch?v=dq7HmSaI8Bg">Trailer</a>
+    </div>
+  </div>
+  <div class="gal" id="g3">
+    <figure><img src="https://img.itch.zone/aW1hZ2UvNTU0NjkwOS8zMzc4MjQzNy5wbmc=/original/mJiYiK.png" alt="Masters of the Elements screenshot 1" loading="lazy" onerror="this.remove()"><figcaption>Arena duel between two networked benders</figcaption></figure>
+    <figure><img src="https://img.itch.zone/aW1hZ2UvNTU0NjkwOS8zMzc4MjQ0OC5wbmc=/original/CM1Krf.png" alt="Masters of the Elements screenshot 2" loading="lazy" onerror="this.remove()"><figcaption>Lobby: host or join a match</figcaption></figure>
+    <figure><img src="https://img.itch.zone/aW1hZ2UvNTU0NjkwOS8zMzc4MjQ2MS5wbmc=/original/Q6WQf8.png" alt="Masters of the Elements screenshot 3" loading="lazy" onerror="this.remove()"><figcaption>Choosing an element before the fight</figcaption></figure>
+    <figure><img src="https://img.itch.zone/aW1hZ2UvNTU0NjkwOS8zMzc4MjQ3OS5wbmc=/original/t1f5GB.png" alt="Masters of the Elements screenshot 4" loading="lazy" onerror="this.remove()"><figcaption>Orbs, shields and combos mid-round</figcaption></figure>
+    <figure><img src="https://img.itch.zone/aW1hZ2UvNTU0NjkwOS8zMzc4MjQ4NC5wbmc=/original/35Vd49.png" alt="Masters of the Elements screenshot 5" loading="lazy" onerror="this.remove()"><figcaption>Best-of-three match flow</figcaption></figure>
+  </div>
+  <div class="gnav"><button data-g="g3" data-d="-1" aria-label="Previous screenshot">←</button><button data-g="g3" data-d="1" aria-label="Next screenshot">→</button></div>
+  <div class="cols">
+    <div class="box">
+      <h3>What we made</h3>
+      <p>Four elements, one arena. Two rival benders face off in real-time online VR to prove who has mastered Fire, Water, Earth or Air.</p>
+      <p>You form an orb between your hands and throw it, raise it overhead to throw up a shield, and chain well-timed hits into combos that fill an ultimate meter — squeeze both triggers while holding two full orbs to unleash it. Matches are best of three, with a solo practice mode across three combo levels.</p>
+      <p class="team">Team of four · Daryl Okeke (movement, health) · Giovanni Vera (bending, ultimates) · Suhaas Kowthalam Jois (combos, meter, HUD, practice) · Ethan Olvera (multiplayer, match flow)</p>
+    </div>
+    <div class="box">
+      <h3>What I built — multiplayer &amp; match flow</h3>
+      <ul>
+        <li><b>Networking backbone</b> — Photon PUN setup, rooms and connection handling for 1v1 online play.</li>
+        <li><b>Matchmaking lobby</b> — host / join flow with selectable lobbies, avatar customization, and element selection before entering the arena.</li>
+        <li><b>Networked avatars</b> — synced head and hands so you can read your opponent's body language in real time.</li>
+        <li><b>Match flow</b> — spawning both players into the arena, a two-player Ready check, best-of-three round logic and a shared end-of-match summary.</li>
+        <li><b>Integration</b> — made my teammates' single-player bending, shields and ultimates work over the network, plus a Unity editor menu that automates the networked scene setup.</li>
+      </ul>
+      <div class="chips skill"><span>Multiplayer networking</span><span>Game state &amp; match flow</span><span>UI/UX</span><span>Tools programming</span><span>Team integration</span></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.skills{padding:clamp(56px,8vw,96px) 0;background:var(--acc);color:#1a0b05}
+.skills h2{font-size:clamp(32px,4.5vw,48px);margin-bottom:28px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+.sgrid h3{font-size:20px;margin-bottom:8px}
+.sgrid p{margin:0;font-size:15.5px}
+.bar{height:8px;border-radius:4px;background:rgba(26,11,5,.18);margin:10px 0 12px}
+.bar i{display:block;height:100%;border-radius:4px;background:#1a0b05}
+</style>
+<section class="skills" id="skills"><div class="wrap">
+  <h2>What I bring to an XR team</h2>
+  <div class="sgrid">
+    <div><h3>Multiplayer</h3><div class="bar"><i style="width:100%"></i></div><p>Photon PUN rooms, lobbies, ownership transfer, networked avatars and synced match state.</p></div>
+    <div><h3>Gameplay systems</h3><div class="bar"><i style="width:85%"></i></div><p>Tower placement grids, projectile combat, resource economies and round logic.</p></div>
+    <div><h3>VR interaction</h3><div class="bar"><i style="width:75%"></i></div><p>XR Interaction Toolkit grabs, ray interactors, tool collisions and hand-based affordances.</p></div>
+    <div><h3>Integration &amp; tools</h3><div class="bar"><i style="width:70%"></i></div><p>Merging teammates' features into one build and writing editor tooling to make it repeatable.</p></div>
+  </div>
+</div></section>
+
+<style>
+footer{padding:40px 0;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<footer><div class="wrap">
+  <span>Ethan Olvera · XR Design Portfolio · CS 417 Virtual Reality, Fall 2026</span>
+  <span>All three games built in Unity for Meta Quest</span>
+</div></footer>
+
+<script>
+{
+  document.querySelectorAll('.gnav button').forEach(b=>b.addEventListener('click',()=>{
+    const g=document.getElementById(b.dataset.g);
+    g.scrollBy({left:(+b.dataset.d)*g.clientWidth*0.85,behavior:'smooth'});
+  }));
+  document.querySelectorAll('.gal').forEach(g=>{
+    g.tabIndex=0;
+    g.addEventListener('keydown',e=>{
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();g.scrollBy({left:(e.key==='ArrowRight'?1:-1)*g.clientWidth*0.85,behavior:'smooth'})}
+    });
+  });
+  document.querySelectorAll('.gal img').forEach(i=>i.addEventListener('error',()=>{const f=i.parentElement;f.classList.add('ph');const c=f.querySelector('figcaption');f.textContent=c?c.textContent:'Screenshot';}));
+}
+</script>
+</body>
+</html>
