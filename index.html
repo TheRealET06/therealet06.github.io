@@ -1,57 +1,320 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ethan Olvera | Video</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethan Olvera portfolio</title>
+<meta name="claude:search" content="A personal portfolio web page for a computer science student and game developer, with an intro video, three Unity VR games, a computer vision hackathon game, research work, content and community roles, skills and contact links. Dark teal page with orange accents and glowing elemental orbs, in the style of a game studio site.">
+<meta name="description" content="Ethan Olvera, computer science student at UIUC. VR games, hackathon prototypes, XR production and Kubernetes research.">
+<meta property="og:title" content="Ethan Olvera portfolio">
+<meta property="og:description" content="VR games, hackathon prototypes, XR production and Kubernetes research.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://therealet06.github.io/">
+<meta property="og:image" content="https://therealet06.github.io/media/space-defense.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2328;--bg2:#0f3037;--card:#123a42;--ink:#eef3ee;--mute:#a9c2c0;--acc:#ff6a3d;--line:#24525a;--dark:#1a0b05}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.08;margin:0;font-weight:700}
+h2{font-size:clamp(32px,4.6vw,48px)}
+p{margin:0}
+a{color:inherit}
+img,video{display:block;width:100%;height:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.mute{color:var(--mute)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 
-    <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #0b1120, #172b46, #0b1120);
-            font-family: Arial, sans-serif;
-            color: white;
-        }
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;transition:.2s}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--dark)}
+.btn.main:hover{background:#ff8a63}
 
-        .video-container {
-            width: 90%;
-            max-width: 1000px;
-            aspect-ratio: 16 / 9;
-            overflow: hidden;
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-        }
+nav{position:sticky;top:0;z-index:10;background:rgba(10,35,40,.94);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+nav .logo{font:700 20px "Chakra Petch",system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+nav div div{display:flex;overflow-x:auto;scrollbar-width:none}
+nav div div a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}
+nav div div a:hover{color:var(--ink)}
 
-        iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-    </style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 80% 40%,#14505a 0%,var(--bg) 62%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,4vw,60px);align-items:center;padding-top:clamp(36px,7vw,96px);padding-bottom:clamp(40px,7vw,96px)}
+.hero h1{font-size:clamp(38px,5vw,62px)}
+.hero p{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:34em;margin:20px 0 26px}
+.orbs{position:absolute;right:-60px;top:50%;width:min(860px,95vw);transform:translateY(-50%);pointer-events:none}
+.film video{aspect-ratio:16/9;background:#06181c;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+
+section{padding:clamp(52px,7vw,96px) 0;border-top:1px solid var(--line)}
+section:nth-of-type(even){background:var(--bg2)}
+.game{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(22px,3.5vw,52px);align-items:start}
+.game+.game{margin-top:clamp(52px,7vw,96px)}
+.game video,.game img{aspect-ratio:16/9;object-fit:cover;background:#06181c;border-radius:14px}
+.game .btns{margin-top:18px}
+.game h3{font-size:clamp(27px,3.2vw,36px);margin-bottom:8px}
+.game p+p,.game h4{margin-top:14px}
+h4{font:600 17px "Chakra Petch",system-ui,sans-serif;margin:0}
+ul{margin:10px 0 0;padding-left:20px}
+li{margin-bottom:8px}
+li::marker{color:var(--acc)}
+.lead{color:var(--mute);max-width:42em;margin:14px 0 clamp(28px,4vw,48px)}
+@media(min-width:861px){.flip>:first-child{order:2}.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
+
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,56px)}
+.roles h3{font-size:23px;margin-bottom:6px}
+.roles .mute{font-size:15px;margin-bottom:12px}
+
+.skills{background:var(--acc)!important;color:var(--dark);border:0}
+.skills :focus-visible{outline-color:var(--dark)}
+.skills dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(28px,4vw,56px);margin:30px 0 0}
+.skills dt{font:700 20px "Chakra Petch",system-ui,sans-serif}
+.skills dd{margin:4px 0 0}
+
+.end p{font-size:18px;max-width:36em;margin:14px 0 24px;color:var(--mute)}
+footer{padding:26px 0;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+
+@media(max-width:860px){.hero .wrap,.game{grid-template-columns:minmax(0,1fr)}.orbs{top:72%}}
+@media(max-width:640px){.orbs{display:none}.roles,.skills dl{grid-template-columns:minmax(0,1fr)}nav .wrap{flex-wrap:wrap;gap:0;padding-top:8px}nav div div{width:100%;margin-left:-12px}html{scroll-padding-top:100px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
 </head>
-
 <body>
 
-    <div class="video-container">
-        <iframe
-            src="https://www.youtube-nocookie.com/embed/Qe5e8ZFuQjk"
-            title="Ethan Olvera Video"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen>
-        </iframe>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Ethan Olvera</a>
+  <div>
+    <a href="#games">Games</a>
+    <a href="#research">Research</a>
+    <a href="#content">Content and leadership</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <svg class="orbs" viewBox="0 0 600 600" aria-hidden="true">
+    <defs>
+      <radialGradient id="gf"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#ffb347"/><stop offset=".75" stop-color="#ff5a2a"/><stop offset="1" stop-color="#ff5a2a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gw"><stop offset="0" stop-color="#e6f8ff"/><stop offset=".4" stop-color="#6fd0ff"/><stop offset=".8" stop-color="#1f7fd6"/><stop offset="1" stop-color="#1f7fd6" stop-opacity="0"/></radialGradient>
+      <radialGradient id="ge"><stop offset="0" stop-color="#f2ffd8"/><stop offset=".4" stop-color="#a6dd6f"/><stop offset=".8" stop-color="#4c8a2f"/><stop offset="1" stop-color="#4c8a2f" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g fill="none" stroke="#3a7780" stroke-width="1.5"><circle cx="300" cy="300" r="236" stroke-dasharray="4 10"/><circle cx="300" cy="300" r="276" stroke-opacity=".5"/></g>
+    <circle cx="438" cy="96" r="60" fill="url(#gf)"/>
+    <circle cx="140" cy="122" r="38" fill="url(#gw)"/>
+    <circle cx="300" cy="540" r="52" fill="url(#ge)"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <h1>I turn big ideas into games people can play.</h1>
+      <p>I'm Ethan, a computer science student at the University of Illinois Urbana-Champaign. I build VR games in Unity, and I've led a hackathon team and researched XR production and Kubernetes.</p>
+      <div class="btns">
+        <a class="btn main" href="#games">See the games</a>
+        <a class="btn" href="EthanOlvera_Resume.pdf">Resume (PDF)</a>
+        <a class="btn" href="#contact">Contact me</a>
+      </div>
     </div>
+    <div class="film">
+      <video id="intro" controls playsinline preload="none" poster="media/intro-poster.jpg" src="media/intro.mp4" aria-label="Ethan Olvera introduces his portfolio, 3 minutes 50 seconds"></video>
+    </div>
+  </div>
+</header>
 
-    <!-- Resume Embed
-    <embed src="./EthanOlvera_UIUC_Resume.pdf (5).pdf"
-           type="application/pdf"
-           width="100%"
-           height="800px" />
-    -->
+<main>
+<section id="games"><div class="wrap">
+  <h2>Games I've built</h2>
+  <p class="lead">Three VR games for Meta Quest, each made in Unity with a small team in Fall 2026, and a webcam game from a hackathon. The VR games are free to download on itch.io.</p>
 
+  <article class="game">
+    <div>
+      <video controls playsinline preload="none" poster="media/masters.jpg" src="media/masters-trailer.mp4" aria-label="Masters of the Elements trailer"></video>
+      <div class="btns">
+        <a class="btn main" href="https://rmagine.itch.io/masters-of-the-elements">Play on itch.io</a>
+        <a class="btn" href="https://github.com/DarylOkeke/Elemental-VR-Fighter">GitHub</a>
+        <a class="btn" href="https://www.youtube.com/watch?v=dq7HmSaI8Bg">Trailer on YouTube</a>
+      </div>
+    </div>
+    <div>
+      <h3>Masters of the Elements</h3>
+      <p class="mute">Online 1v1 VR fighter</p>
+      <p>Two players duel with fire, water, earth or air. You form an orb between your hands and throw it, raise it overhead for a shield, and chain hits to charge an ultimate.</p>
+      <h4>What I built: multiplayer and match flow</h4>
+      <ul>
+        <li>Online 1v1 play with Photon PUN, including rooms and connection handling</li>
+        <li>A lobby where players host or join, customize an avatar and pick an element</li>
+        <li>Avatars whose head and hands stay in sync, so you can read your opponent</li>
+        <li>Ready check, best-of-three rounds and a shared match summary</li>
+        <li>Network support for my teammates' bending, shields and ultimates, plus a Unity editor tool that automates scene setup</li>
+      </ul>
+      <p class="mute">Team of four with Daryl Okeke, Giovanni Vera and Suhaas Kowthalam Jois.</p>
+    </div>
+  </article>
+
+  <article class="game flip">
+    <div>
+      <video controls muted loop playsinline preload="none" poster="media/space-defense.jpg" src="media/space-defense.mp4" aria-label="Space Defense gameplay clip"></video>
+      <div class="btns">
+        <a class="btn main" href="https://rmagine.itch.io/space-defense">Play on itch.io</a>
+        <a class="btn" href="https://github.com/TheRealET06/Space-Defence-A-VR-Experience">GitHub</a>
+        <a class="btn" href="https://www.youtube.com/watch?v=LYoFsV-TFj0">Trailer on YouTube</a>
+      </div>
+    </div>
+    <div>
+      <h3>Space Defense</h3>
+      <p class="mute">Room-scale VR tower defense</p>
+      <p>Alien waves march on your world. Between waves you harvest resources with hand tools, then spend them placing towers around the battlefield, so the economy is something you do with your body instead of a menu.</p>
+      <h4>What I built</h4>
+      <ul>
+        <li>Tower placement: aim with the controller, snap to a 3D grid, and block cells that are taken</li>
+        <li>Tower combat: range detection, fire rate, projectiles and enemy damage</li>
+        <li>Harvesting, caretaking and shattering, where broken objects become resources you can collect</li>
+        <li>Music for waves, breaks and bosses, plus win and lose cues</li>
+      </ul>
+      <p class="mute">Team of four.</p>
+    </div>
+  </article>
+
+  <article class="game">
+    <div>
+      <video controls playsinline preload="none" poster="media/train.jpg" src="media/train-trailer.mp4" aria-label="Train Escape trailer"></video>
+      <div class="btns">
+        <a class="btn main" href="https://killmanjaro.itch.io/train-escape">Play on itch.io</a>
+        <a class="btn" href="https://github.com/killmanjaro/MP1b-Escape-Room">GitHub</a>
+        <a class="btn" href="https://youtu.be/uLAoq6-ZXQI">Trailer on YouTube</a>
+      </div>
+    </div>
+    <div>
+      <h3>Train Escape</h3>
+      <p class="mute">VR murder-mystery escape room</p>
+      <p>A passenger has been murdered on a 19th-century train, and you look guilty. Search three connected cars for clues and solve each one to reach the engine before the police board.</p>
+      <h4>What I built</h4>
+      <ul>
+        <li>One of the three train cars, from layout to period set dressing</li>
+        <li>A chain of clues and locks, with evidence you can pick up and compartments you can open</li>
+        <li>The door unlock that leads into the next teammate's car</li>
+        <li>The merge of three separate scenes into one Quest build</li>
+      </ul>
+      <p class="mute">Team of three, one train car each.</p>
+    </div>
+  </article>
+
+  <article class="game flip">
+    <div>
+      <img src="media/ghost-draw.jpg" width="1280" height="720" loading="lazy" alt="Ghost Draw running on a webcam: a player draws a purple line in the air with a wand while a ghost approaches a heart showing five lives">
+      <div class="btns">
+        <a class="btn main" href="https://devpost.com/software/air-ghosts">Devpost</a>
+        <a class="btn" href="https://github.com/huskiehackers/OpenSourceHackathonAirGhosts">GitHub</a>
+      </div>
+    </div>
+    <div>
+      <h3>Ghost Draw</h3>
+      <p class="mute">Computer vision hackathon game, October 2025</p>
+      <p>Google's 2016 Halloween Doodle, rebuilt so you play it with your hands. Draw a ghost's symbol in the air in front of a webcam to defeat it before it reaches your heart.</p>
+      <h4>How it works</h4>
+      <ul>
+        <li>OpenCV tracks the player's hand through an ordinary webcam</li>
+        <li>A TensorFlow model recognizes the shape that was drawn</li>
+        <li>Pygame turns the result into live game controls</li>
+      </ul>
+      <p class="mute">Built by a team of three in about a day and a half for Major League Hacking's Open Source Hackfest.</p>
+    </div>
+  </article>
+</div></section>
+
+<section id="research"><div class="wrap">
+  <h2>Research</h2>
+  <p class="lead">Two undergraduate research roles, one in mixed reality and one in cloud systems.</p>
+
+  <article class="game">
+    <div><img src="media/xr-studio.jpg" width="1060" height="596" loading="lazy" alt="Mixed-reality capture: a person in a VR headset composited inside the Beat Saber game world"></div>
+    <div>
+      <h3>XR virtual production studio</h3>
+      <p class="mute">Northern Illinois University Office of Innovation, September 2025 to May 2026</p>
+      <p>I led development of a low-cost studio that films someone in VR and places them inside the game world in real time.</p>
+      <ul>
+        <li>Won 2nd place at the 2026 NIU CURE Research Conference in Computer Science, Physical Science and Mathematics</li>
+        <li>Built the live capture workflow with LIV.tv, motion tracking and VR hardware</li>
+        <li>Prototyped XR scenes in Unreal Engine with OpenXR and tested their performance and usability</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="game flip">
+    <div><img src="media/cosimo.jpg" width="1280" height="720" loading="lazy" alt="Ethan presenting Cosimo results: a chart of latency against load beside simulation output"></div>
+    <div>
+      <h3>Cosimo</h3>
+      <p class="mute">NSF REU, Illinois Institute of Technology, May to August 2026</p>
+      <p>A co-simulation framework in Go for testing Kubernetes settings without a full physical server test bed.</p>
+      <ul>
+        <li>Built a loop that watches the cluster, adjusts workloads and measures the result</li>
+        <li>Benchmarked the DeathStarBench Social Network app with wrk2 for throughput, latency, CPU use and replica scaling</li>
+        <li>Used Optuna to find autoscaling settings that sustain the most throughput, with Prometheus supplying the metrics</li>
+      </ul>
+    </div>
+  </article>
+</div></section>
+
+<section id="content"><div class="wrap">
+  <h2>Content and leadership</h2>
+  <p class="lead">I also make content, run teams and keep things online.</p>
+  <div class="roles">
+    <div>
+      <h3>Huskie Motorsports</h3>
+      <p class="mute">Social media marketing lead, Northern Illinois University</p>
+      <p>Led a team of four on digital and social media marketing for NIU's motorsport team, finding creative ways to make content with limited equipment and funding. <a href="https://www.instagram.com/huskiemotorsports/">See the Instagram</a></p>
+    </div>
+    <div>
+      <h3>Huskie Hackers</h3>
+      <p class="mute">Student program development lead, NIU, September to December 2025</p>
+      <p>Rebuilt NIU's computer science hackathon team from scratch after its previous members graduated, led it in national and international hackathons, and mentored students on building prototypes quickly. <a href="https://github.com/huskiehackers">See the GitHub</a></p>
+    </div>
+    <div>
+      <h3>Illinois Premier Boys State</h3>
+      <p class="mute">Volunteer system and web administrator, June 2025 to present</p>
+      <p>Look after the website and email systems for this American Legion program, and create social media content with the media team. <a href="https://illinoisboysstate.org/">Visit the site</a></p>
+    </div>
+    <div>
+      <h3>Sports officiating</h3>
+      <p class="mute">Contract umpire and referee, Fox Valley Blues</p>
+      <p>Officiate baseball, softball, football and basketball for the Illinois High School Association. Received the John Hobscheid Pride Award in Summer 2025 for work with the area's youth umpire program.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="skills" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <dl>
+    <div><dt>Games and XR</dt><dd>Unity, Unreal Engine, OpenXR, XR Interaction Toolkit, Photon PUN, LIV.tv, Meta Quest</dd></div>
+    <div><dt>Content and media</dt><dd>Video editing in DaVinci Resolve, digital content production, social media management</dd></div>
+    <div><dt>Languages</dt><dd>C++, C#, Python, Go, Java, JavaScript, HTML, CSS, PHP, Bash, Assembly, MIPS, JCL</dd></div>
+    <div><dt>AI, cloud and systems</dt><dd>TensorFlow, OpenCV, Optuna, Weights &amp; Biases, Kubernetes, Docker, Prometheus, wrk2, Git, IBM System/370 mainframe, QSAM</dd></div>
+  </dl>
+</div></section>
+
+<section class="end" id="contact"><div class="wrap">
+  <h2>Let's talk</h2>
+  <p>I'm looking for internships. I study computer science at UIUC with a 4.0 GPA and expect to graduate in Spring 2028. Email me at <a href="mailto:ethanjrolvera@gmail.com">ethanjrolvera@gmail.com</a>.</p>
+  <div class="btns">
+    <a class="btn main" href="mailto:ethanjrolvera@gmail.com">Email me</a>
+    <a class="btn" href="EthanOlvera_Resume.pdf">Resume (PDF)</a>
+    <a class="btn" href="https://www.linkedin.com/in/ethan-olvera-526a14335/">LinkedIn</a>
+    <a class="btn" href="https://github.com/TheRealET06">GitHub</a>
+    <a class="btn" href="https://itch.io/profile/rmagine">itch.io</a>
+    <a class="btn" href="https://devpost.com/TheRealET06">Devpost</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Ethan Olvera, 2026</div></footer>
+
+<script>
+{
+  // Playing one video pauses the others.
+  const videos = [...document.querySelectorAll('video')];
+  for (const v of videos) v.addEventListener('play', () => videos.forEach(o => o !== v && o.pause()));
+}
+</script>
 </body>
 </html>
